@@ -1,0 +1,312 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8ee"><title>DDL 人类行为研究所 · 生存模拟器</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo="><style>*{box-sizing:border-box}
+:root{--ink:#1b201d;--pop:#ff6034;--paper:#faf8ef;--green:#a4e1c8;--line:#cccbbf}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 'PingFang SC','Microsoft Yahei',sans-serif;min-height:100svh;display:flex;flex-direction:column}
+body:before{position:fixed;content:'';inset:0;z-index:-1;background-image:linear-gradient(#403d2410 1px,transparent 1px),linear-gradient(90deg,#403d2410 1px,transparent 1px);background-size:30px 30px}
+.wrap{width:min(1160px,89%);margin:auto}
+.row,nav,.brand,.actions,.guide,.btn,.flow{display:flex;align-items:center;gap:16px}
+.row{justify-content:space-between}
+header{background:var(--paper);border-bottom:2px solid}
+header .row{height:84px}
+button,input,select{font:inherit;color:inherit}
+button{background:none;cursor:pointer;border:0;padding:0;font-weight:650}
+button:hover{color:#bc3d17}
+button:disabled{opacity:.45;cursor:default}
+.brand{font-weight:900;letter-spacing:-1px;font-size:22px;gap:10px}
+.brand img{width:41px}
+nav{gap:40px}
+nav button{position:relative}
+nav .active:after{content:'';position:absolute;left:0;bottom:-7px;width:100%;height:4px;background:var(--pop);transform:rotate(-2deg)}
+.guide{gap:9px;font-size:15px;border:1.6px solid;padding:6px 14px;border-radius:30px}
+.guide b{border:1.6px solid;border-radius:50%;width:18px;line-height:15px}
+main.wrap{margin:0 auto;flex:1}
+.hero{display:grid;grid-template-columns:51% 49%;align-items:center;padding:clamp(40px,7vh,90px) 0 42px;min-height:min(66vh,680px)}
+.hero img{width:106%;margin-left:-4%}
+.mark{display:inline-flex;align-items:center;gap:10px;font:bold 14px monospace;letter-spacing:1.5px}
+.mark:before{content:'';background:var(--pop);height:11px;width:11px;border:1.5px solid;border-radius:50%}
+h1,h2,h3,p{margin:0}
+h1{font:1000 clamp(46px,5.3vw,74px)/1.22 'PingFang SC',sans-serif;letter-spacing:-.055em;-webkit-text-stroke:.025em;margin:22px 0 24px}
+em{font-style:normal;position:relative;white-space:nowrap}
+em:after{content:'';position:absolute;bottom:0;left:-1%;width:103%;height:14%;background:var(--pop);clip-path:polygon(0 35%,99% 0,96% 70%,1% 100%);z-index:-1}
+.hero p{font-size:18px;color:#444944;line-height:1.85}
+.actions{margin-top:32px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:9px;padding:12px 22px;justify-content:center;box-shadow:3px 4px var(--ink);font-size:17px;transition:.15s}
+.btn:hover,.option:hover,.tile:hover{color:var(--ink);background:var(--green);transform:translate(-1px,-2px)}
+.primary{background:var(--pop)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn svg,.flow svg{width:23px;height:23px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flow{background:var(--paper);border:2px solid;border-radius:12px;gap:0;padding:26px 0;position:relative}
+.step{flex:1;display:flex;align-items:center;padding-left:3%;gap:14px}
+.step+.step{border-left:1px dashed #969689}
+.flow svg{width:39px;height:39px;stroke-width:1.55}
+.step small{display:block;color:#a63817;font:bold 13px monospace;letter-spacing:1px}
+.step strong{font-size:18px}
+footer.wrap{margin:34px auto 0;color:#616259;font:13px monospace;padding:18px 0 24px;border-top:1px solid var(--line)}
+.panel,dialog,.tile{border:2px solid;border-radius:14px;background:#fffdf6;box-shadow:4px 5px var(--ink);padding:clamp(20px,3vw,40px)}
+.panel{max-width:780px;margin:46px auto}
+h2{font-size:clamp(25px,3vw,38px);line-height:1.35;margin:15px 0}
+h3{font-size:20px;margin:12px 0}
+small,.note{font-size:14px;color:#60635b}
+.option,.record{display:flex;align-items:center;text-align:left;width:100%;gap:14px;padding:13px 16px;border:1.5px solid;border-radius:8px;margin:13px 0;background:var(--paper)}
+.option b{font:700 18px monospace}
+.track{height:8px;background:#e5e5db;border-radius:5px;overflow:hidden;margin:12px 0}
+.track div{height:100%;background:var(--pop)}
+input,select{background:var(--paper);padding:11px;border:1.5px solid;border-radius:6px;width:100%;display:block;margin:6px 0 14px;min-width:0}
+.grid,.two,.fields,.stats{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+.two{grid-template-columns:1fr 1fr;align-items:center}
+.fields,.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.section{margin:40px auto}
+.tile{padding:16px;text-align:left;box-shadow:2px 3px var(--ink)}
+.tile img{display:block;width:94%;margin:auto}
+dialog{color:var(--ink);width:min(540px,92%);max-height:85svh}
+dialog::backdrop{background:#10160fad}
+#close{position:absolute;right:14px;top:8px;font-size:26px}
+dialog p,details{margin:12px 0}
+summary{cursor:pointer}
+canvas{width:100%;display:block}
+.dark{background:#19231f;color:#fffdf1;border-radius:14px;padding:clamp(15px,2vw,30px)}
+.dark .note,.dark small{color:#d3d9d0}
+.lab{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}
+.lab .panel{margin:0;width:100%;padding:24px}
+#map{cursor:crosshair;image-rendering:pixelated;margin:16px 0;aspect-ratio:2}
+.dark input{accent-color:#a4e1c8;padding:0}
+.stats b{display:block;font-size:clamp(20px,2vw,32px);color:#a4e1c8}
+.stats div:last-child b{color:#ff855e}
+.comp{padding:13px 0;border-top:1px solid var(--line)}
+.comp b{white-space:nowrap}
+.record{justify-content:space-between;overflow-wrap:anywhere}
+#reportTitle{overflow-wrap:anywhere}
+@media(max-width:950px){.wrap{width:92%}.step{gap:8px}.step strong{font-size:16px}.hero p{font-size:16px}.btn{padding:10px 14px}.grid{grid-template-columns:repeat(3,1fr)}.lab{grid-template-columns:1fr}.lab .panel{max-width:none}nav{gap:22px}}
+@media(max-width:760px){header .row{height:auto;flex-wrap:wrap;padding:13px 0 17px;gap:12px}.brand{font-size:18px}.brand img{width:32px}.guide{padding:4px 10px;font-size:14px}nav{order:3;width:100%;justify-content:space-around;font-size:15px}.hero{display:flex;flex-direction:column;text-align:center;padding:32px 0 16px}.hero img{width:min(86%,360px);margin:25px auto 0}h1{font-size:clamp(41px,11.4vw,60px);margin:16px 0}.hero p{font-size:15px}.actions{gap:12px;margin-top:22px}.hero .actions{justify-content:center}.flow,.grid{display:grid;grid-template-columns:1fr 1fr;row-gap:15px}.flow{padding:15px 0}.step{padding-left:10%}.step:nth-child(3){border:none}.step svg{width:29px}.step strong{font-size:14px}.two,.fields{grid-template-columns:1fr;gap:0}.panel,.section{margin:24px auto}.two canvas{max-width:300px;margin:auto}.btn{font-size:15px;gap:10px}.tile{padding:10px}.stats{gap:6px}footer.wrap{font-size:12px;flex-wrap:wrap}.lab .panel{padding:16px}.row{gap:8px}.row.actions{flex-wrap:wrap}.mark{font-size:12px}.lab .row{font-size:14px}}
+</style>
+<body><header><div class="row wrap"><button class="brand" onclick="home()"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMDIzMWUiLz48cGF0aCBkPSJNMjIgMTJoMjBNMjYgMTN2MTRMMTIgNDhxLTIgNSA0IDVoMzJxNiAwIDQtNUwzOCAyN1YxMyIgc3Ryb2tlPSIjZmZmOWU5IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNyA0OWw4LTEzIDEzLTIgOSAxNVoiIGZpbGw9IiNmZjYyMzgiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQyIiByPSIyIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPgo=" alt="">DDL 人类行为研究所</button><nav><button onclick="home()">实验大厅</button><button onclick="catalog()">人格图鉴</button><button onclick="historyView()">实验档案</button></nav><button class="guide" onclick="guide()">说明书 <b>?</b></button></div></header>
+<main class="wrap"><div class="panel"><h2>正在打开实验大厅…</h2><p>如果一直停在这里，请从右上角菜单选择在浏览器打开，或复制网址到 Safari、Chrome。</p></div></main><dialog><button id="close" aria-label="关闭" onclick="this.parentElement.close()">×</button><article></article></dialog>
+<footer class="wrap row"><span>DDL LAB &nbsp; / &nbsp; EST. 2026</span><span>仅供趣味模拟 · 数据保存在本机</span></footer>
+<script>// Paired trials: consume the same four draws on every calendar day, even after finishing.
+const Lab=(()=>{
+const axes=['启动力','自律性','专注力','抗压性','爆发力','打磨倾向','规划力','协作力']
+const types=['明日复明日','终稿收藏家','绝境赌徒','死线战神','佛系观察员','像素级纠结王','夜行冲刺手','压线艺术家','开局猛将','需求发明家','救火队长','团队救世主','人形永动机','细节侦探','赛博诸葛亮','全栈卷王']
+function profile(s){
+ const [start,routine,focus,calm,boost,polish,plan,team]=s.map(x=>x/100)
+ const code=8*(start>=.5)+4*((routine+focus)>=1)+2*((calm+boost)>=1)+(polish>=.5)
+ return {type:types[code],delay:.72-.55*start-.12*plan,focus:.32+.4*focus+.25*routine,pressure:-.32+.3*calm+.4*boost,rework:.12+.35*polish+.16*(1-team)-.1*plan}
+}
+function run({days,hours,work,scores,seed=20261229},skip=0){
+ if(!Number.isInteger(days)||days<1||days>30||!(hours>0&&hours<=24&&work>0&&work<=9999)||!Number.isInteger(skip)||skip<0||skip>days||scores.length!==8||!scores.every(x=>x>=0&&x<=100))throw Error('参数超出范围')
+ const p=profile(scores),N=10000, end=new Uint8Array(N),counts=new Uint16Array(days+1)
+ const events=new Uint8Array(N*days),progress=new Float32Array(N*days)
+ const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+ for(let i=0;i<N;i++){
+  let done=0,started=false
+  for(let d=1;d<=days;d++){
+   const a=random(),b=random(),c=random(),e=random(),j=i*days+d-1
+   if(end[i]){events[j]=6;progress[j]=100;continue}
+   if(d<=skip) events[j]=0
+   else if(!started&&a<p.delay*(days-d)/Math.max(1,days-1)) events[j]=1
+   else{
+    started=true
+    const distracted=b>p.focus,redo=c<p.rework
+    done+=hours*(.65+.35*e)*(distracted?.55:1)*(redo?.7:1)*(d>days-2?1+p.pressure:1)
+    events[j]=2+Number(distracted)+2*Number(redo)
+   }
+   progress[j]=Math.min(100,done/work*100)
+   if(done>=work) end[i]=d
+  }
+  counts[end[i]]++
+ }
+ return {counts,end,events,progress,success:N-counts[0]}
+}
+return {run,profile,axes,types}
+})()
+if(typeof module!=='undefined')module.exports=Lab
+</script><script>const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
+let timer,records=[],saved=true
+try{records=JSON.parse(localStorage.getItem('ddl.archive')||'[]')}catch{saved=false}
+function save(){
+ try{localStorage.setItem('ddl.archive',JSON.stringify(records));saved=true}catch{saved=false}
+}
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`
+const arrow=icon('M4 12h16m-7-7 7 7-7 7')
+function show(html,nav=0){
+ clearInterval(timer);modal.close()
+ main.innerHTML=html
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===nav))
+ scrollTo(0,0)
+}
+function pop(html){$('article').innerHTML=html;modal.showModal();modal.scrollTop=0}
+function guide(){pop(`<h2>实验说明书</h2><p>花约 3 分钟回答 20 道题，或用示例档案直接开局。所有答案都在当前浏览器处理。</p><p>输入总工作量和每天可用时间，观察一万个你逐日推进。点阵中每个方块代表一条时间线，点击即可查看当天发生了什么。</p><p>在对照组里改变一项决定，观察按时完成率的差异。相同种子让每次对照遇到相同的随机数。</p><p>结果是给定假设下的模拟频率，不是心理诊断或真实履约保证。最近 20 次实验保存在本机，可在实验档案里清除。</p>`)}
+function home(){show(`<section class="hero"><div><span class="mark">实验 001 &nbsp; / &nbsp; DDL 生存模拟器</span>
+<h1>一万个你，<br>几个能<em>按时交？</em></h1>
+<p>测测你的拖延人格，让 10,000 个平行宇宙里的你<br>先替你赶一次作业。</p>
+<div class="actions"><button class="btn primary" onclick="quiz(0,true)">开始自测 ${arrow}</button><button class="btn" onclick="quick()">${icon('M13 2 4 14h7l-1 8 10-13h-8z')} 快速体验</button></div></div>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDkwIj4KPGRlZnM+CjxwYXR0ZXJuIGlkPSJkb3RzIiB3aWR0aD0iNyIgaGVpZ2h0PSI3IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48Y2lyY2xlIGN4PSIyIiBjeT0iMiIgcj0iMS4zIiBmaWxsPSIjMjAyMjFlIi8+PC9wYXR0ZXJuPgo8cGF0aCBpZD0iZmxhc2giIGQ9Ik0wIC0xOVExIC0xIDE0IDBRMSAxIDAgMTlRLTEgMSAtMTQgMFEtMSAtMSAwIC0xOSIgZmlsbD0iIzIwMjIxZSIvPgo8L2RlZnM+CjxnIHN0cm9rZT0iIzFiMjAxZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9IiNmZmZjZjAiPgo8ZWxsaXBzZSBjeD0iMjk5IiBjeT0iNDE4IiByeD0iMjY3IiByeT0iMzAiIGZpbGw9InVybCgjZG90cykiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJtNTAgMzg2IDEzNy0zMCAxMTYgNjAtMTU2IDMxek05NSA0MjBsNjIgNiA4MS0xN00zNCA0MDRsNDggOW0zOTMtMTggODYtMTctNTMgNTAtNzUgOSIgLz4KPHBhdGggZD0iTTczIDM3MFE1OCAyNDQgMTIzIDE3OVExNzAgMTI4IDI1NCAxNjJMMzMyIDM1NCAxODAgNDAyeiIgZmlsbD0iIzIzMjUxZiIvPgo8cGF0aCBkPSJNODMgMjk3cTEyLTkyIDc5LTExMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPCEtLSBmbHV0dGVyaW5nIGRlYWRsaW5lIHJpYmJvbiAtLT4KPHBhdGggZD0iTTE3MCAxNjJRMTA0IDczIDUwIDEyNmwyMSA3LTE4IDIzcTU1LTM3IDExNyAyNk0xNTkgMTcwUTEwMCAxNDEgMzkgMjA4bDMyLTUgMiAyM3EzMi01MSA5Ny00MSIgZmlsbD0iI2ZmNWEzMCIvPgo8IS0tIHN1YmplY3QgLS0+CjxwYXRoIGQ9Ik0xMTcgMzI5UTE0OCAyNjIgMTU2IDIwMUMxNjAgMTEyIDIxMSA2MSAyOTYgNjdRMzg5IDY4IDQxNCAxNjNRNDY2IDIyMSA0MTYgMjgyTDM3MCAzNjIgMTQ2IDM4NloiLz4KPHBhdGggZD0iTTIyMCA4OVEyMTAgNTMgMTc1IDU3TTIzNiA4M3EtMjktNTktNjItNDlNMjQ3IDc5cS0xMS00NCA0LTU0IiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTE0NiAxODlRMjQyIDEzNiA0MTIgMTUzbC0xMi0zNlEyNjAgOTkgMTUzIDE0OFoiIGZpbGw9IiNmZjVhMzAiLz4KPHBhdGggZD0iTTE1NiAxNzlxNTUtMjkgODgtMzEiIHN0cm9rZT0iI2E2MmMxZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjI5MCIgeT0iMTQyIiBmb250LXNpemU9IjMwIiBzdHJva2U9Im5vbmUiIGZvbnQtd2VpZ2h0PSIxMDAwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmaWxsPSIjMWIyMDFkIj5EREw8L3RleHQ+CjwhLS0gZ2xhc3NlcyAtLT4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgMzIwIDIyMCkiPgo8cGF0aCBkPSJtMTg4IDIwMCA1MSAxM205NSAycTgtOCAxOCAwIiBzdHJva2Utd2lkdGg9IjgiLz4KPGNpcmNsZSBjeD0iMjg2IiBjeT0iMjE0IiByPSI0NyIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJ3aGl0ZSIvPgo8ZWxsaXBzZSBjeD0iMzkwIiBjeT0iMjE0IiByeD0iMzkiIHJ5PSI0NiIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJ3aGl0ZSIvPgo8ZyBmaWxsPSIjMWIyMDFkIj48ZWxsaXBzZSBjeD0iMzA1IiBjeT0iMjIyIiByeD0iOCIgcnk9IjE2Ii8+PGVsbGlwc2UgY3g9IjQwNSIgY3k9IjIyNCIgcng9IjciIHJ5PSIxNiIvPjwvZz4KPHBhdGggZD0iTTI2MyAxNzZsNDMgMTFtNjUgMSAzMC0xMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Im0yNDkgMjI1cTkgMjggMzUgMjdtNzktMjNxMTAgMjEgMjUgMjAiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+CjxwYXRoIGQ9Ik0zMDEgMjc3cTE3LTIwIDMzLTdxMTIgMTUgMTktMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxwYXRoIGQ9Ik0yMTIgMjIwcS0zNSA0Mi0xMCA0NiAyMSAwIDEwLTQ2bS0zMSA4cS0xOSAxOC04IDIxdDgtMjEiIGZpbGw9IiM5YWRjY2MiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJtMjI5IDI2NS04IDEzbTE5LTEwLTYgMTJtMTctOS02IDExIiBzdHJva2U9IiNmZjVhMzAiIHN0cm9rZS13aWR0aD0iNSIvPgo8IS0tIHN3ZWF0c2hpcnQgLS0+CjxwYXRoIGQ9Ik04NyAzNzVxLTYtOTcgNzctMTEyIDI4IDMwIDg2IDQ0bDc1IDE0IDEyIDczLTIwOSAxOFoiIGZpbGw9IiM5NWQ0YmIiLz4KPHBhdGggZD0iTTE3MyAyNzNxLTQwLTMxLTc2IDR0LTQgNjlsNzQtMzggNzggNnEtMzMtMTQtNzItNDFaIiBmaWxsPSIjOTVkNGJiIi8+CjxwYXRoIGQ9Ik05OCAzMzJxMzgtMzQgMTAwLTFsNDMgMTkgNSA1NHEtMTYyIDQwLTE2OC0xNi00LTMwIDIwLTU2IiBmaWxsPSIjOTVkNGJiIi8+CjxwYXRoIGQ9Ik04NyAzODBxMjEgMjggMTIwIDEwbDIgMTdxLTEyMyAyMS0xMjItMjciIGZpbGw9InVybCgjZG90cykiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTk5IDMzNGwyOCA2LTEyIDY5LTI2LTF6IiBmaWxsPSIjOTVkNGJiIi8+CjxwYXRoIGQ9Ik0yMjcgMzQ2cTQzLTI1IDc2IDJsMjkgMzEtMTAzIDEyLTEwLTdaIi8+CjxwYXRoIGQ9Im0yNjMgMzUyIDEyIDE2bTYtMjAgMTIgMTYiLz4KPCEtLSBsYXB0b3AgLS0+CjxwYXRoIGQ9Ik0yMTggMzgybDE5Mi0yNCA5NiAzNS0xMzAgMjctMTQ5LTEycS0xMi01LTktMjZaIiBmaWxsPSIjMjQyOTIyIi8+CjxwYXRoIGQ9Im0yMTYgMzgyIDE2MCAxMSAxMyAyOC0xNTktMTJxLTE3LTMtMTQtMjciIGZpbGw9IiNmY2ZhZWYiLz4KPHBhdGggZD0iTTMxNiAzOTRsNDktMTUxcTItMTAgMTgtMTBsMTgyLTEzcTE0LTEgMTAgMTZsLTUzIDE2MXEtMyAxNS0xOSAxNWwtMTM1IDgtNTYtMTJaIiBmaWxsPSIjMWIyMDFkIi8+CjxwYXRoIGQ9Ik0zMjQgNDA5bDU0LTE2MXEzLTggMTQtOGwxNzctMTRxMTAtMSA2IDEybC01NCAxNjRxLTIgOS0xMyAxMGwtMTg0IDEwcS0xMiAwLTEzLTEzWiIgZmlsbD0iI2YyZjBkZiIvPgo8cGF0aCBkPSJtMzQwIDQwNCAxNjAtOCA0Ni0xMzQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDYgMzIxKSBza2V3WCgtMTcpIj48Y2lyY2xlIHI9IjI4IiBmaWxsPSIjZmY1YTMwIi8+PHBhdGggZD0ibS0xMC03IDcgNm0wLTYtNyA2bTE1LTYgNyA2bTAtNi03IDZtLTE0IDE0cTEwLTkgMTgtMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPgo8IS0tIGNvZmZlZSAtLT4KPHBhdGggZD0iTTY3IDM3M3EtNDctMTItNDQgMTR0NDggMjQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTciLz4KPHBhdGggZD0iTTY3IDM3M3EtNDctMTItNDQgMTR0NDggMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmJlZSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CjxwYXRoIGQ9Ik00OCAzNTdsOSA2OXEzMyAxNiA2OC0ybDQtNjlaIiBmaWxsPSIjZmY1YTMwIi8+CjxlbGxpcHNlIGN4PSI4OCIgY3k9IjM1NiIgcng9IjQxIiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iODgiIGN5PSIzNjAiIHJ4PSIzMiIgcnk9IjUiIGZpbGw9IiMyNDI0MjEiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNjggMzg5aDExbDgtMTItMiAyOCAxMi0xOWgxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmOWU4Ii8+CjxwYXRoIGQ9Ik01NSAzMzFxLTE5LTEzLTktMjl0LTMtMjVtMzAgNTVxLTEyLTExLTQtMjIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMyIvPgo8IS0tIGZsb2F0aW5nIGFsYXJtIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OTIgMTAyKSByb3RhdGUoMTgpIj4KPHBhdGggZD0iTS0zMiAzNGwtOSAxOU0zMiAzNGw5IDE5TTAtNDZ2LTE1bS05IDBIOSIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Ik0tNjItMjhxLTMtMzkgMzgtMzRsOCA4LTM4IDM2ek02Mi0yOHEzLTM5LTM4LTM0bC04IDggMzggMzZ6IiBmaWxsPSIjZmY1YTMwIi8+CjxjaXJjbGUgcj0iNTAiIGZpbGw9IiMxYjIwMWQiLz48Y2lyY2xlIGN4PSIzIiByPSI0MyIvPgo8cGF0aCBkPSJNMy0zM3Y2bTAgNTR2Nk0zNiAwaC02bS01NCAwaC02TTMtMTlWMGwxOCA4IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTS03MC0yMVEtODAtNTQtNDktNjdNNzItMjdxNC0yMS0xMi0zMSIgZmlsbD0ibm9uZSIvPgo8L2c+CjxwYXRoIGQ9Im05NCA4MS0zMi0zMiAyMyAxLTgtMzAgNDYgNDctMjctNnpNNDY1IDIxMmwyNS00MyA0IDE5IDM4LTE2LTQwIDM2IDEtMTN6IiBmaWxsPSIjZmY1YTMwIiBzdHJva2Utd2lkdGg9IjMiLz4KPHVzZSBocmVmPSIjZmxhc2giIHg9IjEzOSIgeT0iOTciLz48dXNlIGhyZWY9IiNmbGFzaCIgeD0iMzQ4IiB5PSIzNSIvPjx1c2UgaHJlZj0iI2ZsYXNoIiB4PSI1NjYiIHk9IjE1OSIvPjx1c2UgaHJlZj0iI2ZsYXNoIiB4PSI1NTEiIHk9IjQzMCIvPgo8cGF0aCBkPSJNMjY2IDMyMGwtOS0xOW0yMyAxNyA0LTE3bS0zNiAyMi0xNC0xIiBzdHJva2Utd2lkdGg9IjQiLz4KPC9nPjwvc3ZnPgo=" alt="戴着 DDL 头带、对着笔记本疯狂赶工的实验对象"></section>
+<section class="flow">${['行为自测','生成人格档案','模拟一万个你','改变结局'].map((s,i)=>`<div class="step">${icon(['M9 5H5v17h14V5h-4M9 2h6v5H9zM8 13l3 3 5-6','M3 5h18v15H3zM9 9a2 2 0 1 0 .01 0M6 17q3-6 6 0m3-7h3m-3 4h3','M12 2a10 10 0 1 0 .01 0M12 2c-6 5-6 15 0 20 6-5 6-15 0-20M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0','M12 22v-6q0-5-8-11m0 6V4h6m2 12q0-5 8-11m-6-1h6v7'][i])}<div><small>STEP 0${i+1}</small><strong>${s}</strong></div></div>`).join('')}</section>`)}
+const questions=[
+'周一布置了下周交的课设，你先做什么？|建仓库，跑个最小示例|今晚列个大纲|等群里先有人说话|下周的事下周说',
+'计划每天写两小时，你通常能坚持几天？|七天全勤|五六天|两三天|制定计划的那天',
+'刚打开电脑，朋友发来一个视频。|先开免打扰|收藏留到休息时看|就看这一个|回过神已经凌晨两点',
+'演示前一小时程序崩了，你会？|冷静切回稳定版|找人一起定位|慌张地反复重启|和报错窗口深情对视',
+'还剩最后一天，你的工作速度通常如何？|像开了倍速|明显快一些|跟平常差不多|越急越慢',
+'按钮比设计稿偏了两个像素，你会？|立即逐个校正|专门留时间调整|顺手修一下|能点就行',
+'上一次预估任务耗时，你猜得准吗？|几乎一样|相差约四分之一|实际用了两倍时间|我说很快，没说多快',
+'需要队友提供数据时，你怎么做？|先约定格式和时间|发消息说明需求|等做到那一步再问|希望对方能感应到',
+'接到一个陌生题目，多久会动手试？|当场试一遍|当天晚些时候|过几天再看|等截止提醒响起',
+'周末起床晚了，原计划被打乱。|直接从下一项接着做|调整后完成大部分|只做一件小事|下周一一定',
+'有一整晚写报告，通常怎么度过？|连贯写完再休息|定时集中写几段|边写边回消息|标签页开了二十个',
+'答辩突然提前两天，你的反应是？|划掉扩展功能，保住演示|紧张一会就恢复|先焦虑半天|不知道从哪开始',
+'倒计时最后两小时，你常能完成多少？|平常半天的量|比平时多一点|正常两小时的量|基本停摆',
+'已经通过测试的模块，你还会重写吗？|经常推翻重来|会重新整理结构|只修明显问题|通过就封存',
+'面对一周的任务，你一般如何安排？|拆小任务并留缓冲|设置几个节点|先定个大概顺序|想到哪做哪',
+'发现自己可能拖慢组内进度，你会？|马上同步并提出调整方案|及时告知组长|被问到才说|先潜水再努力',
+'新文档空白一片，你会？|先写最容易的一段|搭个标题框架|先找一套漂亮模板|等灵感主动联系我',
+'现实中的你多久检查一次进度？|每天固定时间|每两三天|收到提醒才看|提交时看一眼',
+'专注工作时手机通常放在哪？|另一个房间|背面朝上且静音|触手可及|就在手里',
+'上一次通宵赶工前，你的思路如何？|知道每一步该做什么|优先级基本明确|经常反复改主意|没赶过或记不清']
+const descriptions=['明天的你，已经接手了今天的全部工作。','文件夹里有七份最终版，交哪份还没定。','相信最后两小时会发生奇迹。','倒计时就是你的启动键。','开工讲缘分，开工之后倒很稳。','说好只改一个按钮，天亮了。','月亮上班，你也进入状态。','直到提交前一刻，仍在打磨最后一笔。','第一天很猛，记得给后面留点电。','做着做着，突然有了十个新点子。','开工快，临场也能顶住。','既能救场，又忍不住帮队友改格式。','不追爆发，靠稳定输出抵达终点。','你能看见别人忽略的每一个空格。','提前布局，最后一天还有一套备用方案。','提前做完，再把每处细节过一遍。']
+let answers=[],task
+function quiz(i,reset=false){
+ if(reset)answers=[]
+ if(i===20){
+ let scores=Lab.axes.map((_,j)=>{let values=answers.filter((x,k)=>k%8===j);return Math.round(values.reduce((a,x)=>a+x,0)/values.length)})
+ task={...defaults(),scores,sample:false};return profileView()
+ }
+ let [q,...choices]=questions[i].split('|')
+ show(`<section class="panel"><div class="row"><span class="mark">行为自测</span><b>${i+1} / 20</b></div><div class="track"><div style="width:${5*(i+1)}%"></div></div><h2>${q}</h2>${choices.map((x,k)=>`<button class="option" onclick="answers[${i}]=${i===19&&k===3?50:Math.round(100-k*100/3)};quiz(${i+1})"><b>${'ABCD'[k]}</b> ${x}</button>`).join('')}<div class="row"><button onclick="${i?'quiz('+(i-1)+')':'home()'}">← ${i?'上一题':'退出'}</button><small>选择最接近实际情况的一项</small></div></section>`)
+}
+function defaults(){return {name:'现代软件开发课程设计',work:16,hours:4,days:7,sample:true,seed:20261229,scores:[50,50,75,60,70,25,60,50]}}
+function quick(){task=defaults();setup()}
+function catalog(){show(`<section class="section"><span class="mark">PERSONALITY INDEX</span><h2>16 种 DDL 人格</h2><p>选一份档案，看看它的行为特征和开工建议。</p><br><div class="grid">${Lab.types.map((t,i)=>`<button class="tile" onclick="typeInfo(${i})"><small>NO. ${String(i+1).padStart(2,'0')}</small><img style="filter:hue-rotate(${i*23}deg)" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDkwIj4KPGRlZnM+CjxwYXR0ZXJuIGlkPSJkb3RzIiB3aWR0aD0iNyIgaGVpZ2h0PSI3IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48Y2lyY2xlIGN4PSIyIiBjeT0iMiIgcj0iMS4zIiBmaWxsPSIjMjAyMjFlIi8+PC9wYXR0ZXJuPgo8cGF0aCBpZD0iZmxhc2giIGQ9Ik0wIC0xOVExIC0xIDE0IDBRMSAxIDAgMTlRLTEgMSAtMTQgMFEtMSAtMSAwIC0xOSIgZmlsbD0iIzIwMjIxZSIvPgo8L2RlZnM+CjxnIHN0cm9rZT0iIzFiMjAxZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9IiNmZmZjZjAiPgo8ZWxsaXBzZSBjeD0iMjk5IiBjeT0iNDE4IiByeD0iMjY3IiByeT0iMzAiIGZpbGw9InVybCgjZG90cykiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJtNTAgMzg2IDEzNy0zMCAxMTYgNjAtMTU2IDMxek05NSA0MjBsNjIgNiA4MS0xN00zNCA0MDRsNDggOW0zOTMtMTggODYtMTctNTMgNTAtNzUgOSIgLz4KPHBhdGggZD0iTTczIDM3MFE1OCAyNDQgMTIzIDE3OVExNzAgMTI4IDI1NCAxNjJMMzMyIDM1NCAxODAgNDAyeiIgZmlsbD0iIzIzMjUxZiIvPgo8cGF0aCBkPSJNODMgMjk3cTEyLTkyIDc5LTExMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPCEtLSBmbHV0dGVyaW5nIGRlYWRsaW5lIHJpYmJvbiAtLT4KPHBhdGggZD0iTTE3MCAxNjJRMTA0IDczIDUwIDEyNmwyMSA3LTE4IDIzcTU1LTM3IDExNyAyNk0xNTkgMTcwUTEwMCAxNDEgMzkgMjA4bDMyLTUgMiAyM3EzMi01MSA5Ny00MSIgZmlsbD0iI2ZmNWEzMCIvPgo8IS0tIHN1YmplY3QgLS0+CjxwYXRoIGQ9Ik0xMTcgMzI5UTE0OCAyNjIgMTU2IDIwMUMxNjAgMTEyIDIxMSA2MSAyOTYgNjdRMzg5IDY4IDQxNCAxNjNRNDY2IDIyMSA0MTYgMjgyTDM3MCAzNjIgMTQ2IDM4NloiLz4KPHBhdGggZD0iTTIyMCA4OVEyMTAgNTMgMTc1IDU3TTIzNiA4M3EtMjktNTktNjItNDlNMjQ3IDc5cS0xMS00NCA0LTU0IiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTE0NiAxODlRMjQyIDEzNiA0MTIgMTUzbC0xMi0zNlEyNjAgOTkgMTUzIDE0OFoiIGZpbGw9IiNmZjVhMzAiLz4KPHBhdGggZD0iTTE1NiAxNzlxNTUtMjkgODgtMzEiIHN0cm9rZT0iI2E2MmMxZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjI5MCIgeT0iMTQyIiBmb250LXNpemU9IjMwIiBzdHJva2U9Im5vbmUiIGZvbnQtd2VpZ2h0PSIxMDAwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmaWxsPSIjMWIyMDFkIj5EREw8L3RleHQ+CjwhLS0gZ2xhc3NlcyAtLT4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgMzIwIDIyMCkiPgo8cGF0aCBkPSJtMTg4IDIwMCA1MSAxM205NSAycTgtOCAxOCAwIiBzdHJva2Utd2lkdGg9IjgiLz4KPGNpcmNsZSBjeD0iMjg2IiBjeT0iMjE0IiByPSI0NyIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJ3aGl0ZSIvPgo8ZWxsaXBzZSBjeD0iMzkwIiBjeT0iMjE0IiByeD0iMzkiIHJ5PSI0NiIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJ3aGl0ZSIvPgo8ZyBmaWxsPSIjMWIyMDFkIj48ZWxsaXBzZSBjeD0iMzA1IiBjeT0iMjIyIiByeD0iOCIgcnk9IjE2Ii8+PGVsbGlwc2UgY3g9IjQwNSIgY3k9IjIyNCIgcng9IjciIHJ5PSIxNiIvPjwvZz4KPHBhdGggZD0iTTI2MyAxNzZsNDMgMTFtNjUgMSAzMC0xMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Im0yNDkgMjI1cTkgMjggMzUgMjdtNzktMjNxMTAgMjEgMjUgMjAiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+CjxwYXRoIGQ9Ik0zMDEgMjc3cTE3LTIwIDMzLTdxMTIgMTUgMTktMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxwYXRoIGQ9Ik0yMTIgMjIwcS0zNSA0Mi0xMCA0NiAyMSAwIDEwLTQ2bS0zMSA4cS0xOSAxOC04IDIxdDgtMjEiIGZpbGw9IiM5YWRjY2MiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJtMjI5IDI2NS04IDEzbTE5LTEwLTYgMTJtMTctOS02IDExIiBzdHJva2U9IiNmZjVhMzAiIHN0cm9rZS13aWR0aD0iNSIvPgo8IS0tIHN3ZWF0c2hpcnQgLS0+CjxwYXRoIGQ9Ik04NyAzNzVxLTYtOTcgNzctMTEyIDI4IDMwIDg2IDQ0bDc1IDE0IDEyIDczLTIwOSAxOFoiIGZpbGw9IiM5NWQ0YmIiLz4KPHBhdGggZD0iTTE3MyAyNzNxLTQwLTMxLTc2IDR0LTQgNjlsNzQtMzggNzggNnEtMzMtMTQtNzItNDFaIiBmaWxsPSIjOTVkNGJiIi8+CjxwYXRoIGQ9Ik05OCAzMzJxMzgtMzQgMTAwLTFsNDMgMTkgNSA1NHEtMTYyIDQwLTE2OC0xNi00LTMwIDIwLTU2IiBmaWxsPSIjOTVkNGJiIi8+CjxwYXRoIGQ9Ik04NyAzODBxMjEgMjggMTIwIDEwbDIgMTdxLTEyMyAyMS0xMjItMjciIGZpbGw9InVybCgjZG90cykiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTk5IDMzNGwyOCA2LTEyIDY5LTI2LTF6IiBmaWxsPSIjOTVkNGJiIi8+CjxwYXRoIGQ9Ik0yMjcgMzQ2cTQzLTI1IDc2IDJsMjkgMzEtMTAzIDEyLTEwLTdaIi8+CjxwYXRoIGQ9Im0yNjMgMzUyIDEyIDE2bTYtMjAgMTIgMTYiLz4KPCEtLSBsYXB0b3AgLS0+CjxwYXRoIGQ9Ik0yMTggMzgybDE5Mi0yNCA5NiAzNS0xMzAgMjctMTQ5LTEycS0xMi01LTktMjZaIiBmaWxsPSIjMjQyOTIyIi8+CjxwYXRoIGQ9Im0yMTYgMzgyIDE2MCAxMSAxMyAyOC0xNTktMTJxLTE3LTMtMTQtMjciIGZpbGw9IiNmY2ZhZWYiLz4KPHBhdGggZD0iTTMxNiAzOTRsNDktMTUxcTItMTAgMTgtMTBsMTgyLTEzcTE0LTEgMTAgMTZsLTUzIDE2MXEtMyAxNS0xOSAxNWwtMTM1IDgtNTYtMTJaIiBmaWxsPSIjMWIyMDFkIi8+CjxwYXRoIGQ9Ik0zMjQgNDA5bDU0LTE2MXEzLTggMTQtOGwxNzctMTRxMTAtMSA2IDEybC01NCAxNjRxLTIgOS0xMyAxMGwtMTg0IDEwcS0xMiAwLTEzLTEzWiIgZmlsbD0iI2YyZjBkZiIvPgo8cGF0aCBkPSJtMzQwIDQwNCAxNjAtOCA0Ni0xMzQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDYgMzIxKSBza2V3WCgtMTcpIj48Y2lyY2xlIHI9IjI4IiBmaWxsPSIjZmY1YTMwIi8+PHBhdGggZD0ibS0xMC03IDcgNm0wLTYtNyA2bTE1LTYgNyA2bTAtNi03IDZtLTE0IDE0cTEwLTkgMTgtMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPgo8IS0tIGNvZmZlZSAtLT4KPHBhdGggZD0iTTY3IDM3M3EtNDctMTItNDQgMTR0NDggMjQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTciLz4KPHBhdGggZD0iTTY3IDM3M3EtNDctMTItNDQgMTR0NDggMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmJlZSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CjxwYXRoIGQ9Ik00OCAzNTdsOSA2OXEzMyAxNiA2OC0ybDQtNjlaIiBmaWxsPSIjZmY1YTMwIi8+CjxlbGxpcHNlIGN4PSI4OCIgY3k9IjM1NiIgcng9IjQxIiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iODgiIGN5PSIzNjAiIHJ4PSIzMiIgcnk9IjUiIGZpbGw9IiMyNDI0MjEiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNjggMzg5aDExbDgtMTItMiAyOCAxMi0xOWgxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmOWU4Ii8+CjxwYXRoIGQ9Ik01NSAzMzFxLTE5LTEzLTktMjl0LTMtMjVtMzAgNTVxLTEyLTExLTQtMjIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMyIvPgo8IS0tIGZsb2F0aW5nIGFsYXJtIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OTIgMTAyKSByb3RhdGUoMTgpIj4KPHBhdGggZD0iTS0zMiAzNGwtOSAxOU0zMiAzNGw5IDE5TTAtNDZ2LTE1bS05IDBIOSIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Ik0tNjItMjhxLTMtMzkgMzgtMzRsOCA4LTM4IDM2ek02Mi0yOHEzLTM5LTM4LTM0bC04IDggMzggMzZ6IiBmaWxsPSIjZmY1YTMwIi8+CjxjaXJjbGUgcj0iNTAiIGZpbGw9IiMxYjIwMWQiLz48Y2lyY2xlIGN4PSIzIiByPSI0MyIvPgo8cGF0aCBkPSJNMy0zM3Y2bTAgNTR2Nk0zNiAwaC02bS01NCAwaC02TTMtMTlWMGwxOCA4IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTS03MC0yMVEtODAtNTQtNDktNjdNNzItMjdxNC0yMS0xMi0zMSIgZmlsbD0ibm9uZSIvPgo8L2c+CjxwYXRoIGQ9Im05NCA4MS0zMi0zMiAyMyAxLTgtMzAgNDYgNDctMjctNnpNNDY1IDIxMmwyNS00MyA0IDE5IDM4LTE2LTQwIDM2IDEtMTN6IiBmaWxsPSIjZmY1YTMwIiBzdHJva2Utd2lkdGg9IjMiLz4KPHVzZSBocmVmPSIjZmxhc2giIHg9IjEzOSIgeT0iOTciLz48dXNlIGhyZWY9IiNmbGFzaCIgeD0iMzQ4IiB5PSIzNSIvPjx1c2UgaHJlZj0iI2ZsYXNoIiB4PSI1NjYiIHk9IjE1OSIvPjx1c2UgaHJlZj0iI2ZsYXNoIiB4PSI1NTEiIHk9IjQzMCIvPgo8cGF0aCBkPSJNMjY2IDMyMGwtOS0xOW0yMyAxNyA0LTE3bS0zNiAyMi0xNC0xIiBzdHJva2Utd2lkdGg9IjQiLz4KPC9nPjwvc3ZnPgo=" alt="">${t}</button>`).join('')}</div></section>`,1)}
+function typeInfo(i){pop(`<span class="mark">档案 ${i+1}</span><h2>${Lab.types[i]}</h2><p>${descriptions[i]}</p><p>${[i&8?'主动开工':'慢热开工',i&4?'稳定专注':'状态波动',i&2?'压力驱动':'偏爱宽松节奏',i&1?'重视细节':'优先交付'].join(' · ')}</p><p>${i&8?'先定一个可演示的版本，':'今天先拿出十分钟启动，'}${i&1?'给润色设定时间上限。':'最后留出一轮验收时间。'}</p><button class="btn primary" onclick="quiz(0,true)">测测我自己</button>`)}
+home()
+
+const pct=n=>(n/100).toFixed(2)+'%'
+function profileView(){
+ const p=Lab.profile(task.scores),i=Lab.types.indexOf(p.type)
+ show(`<section class="panel"><span class="mark">${task.sample?'示例':'个人'}档案 / NO. ${i+1}</span><div class="two"><div><h2>${p.type}</h2><p>${descriptions[i]}</p><img width="70%" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDkwIj4KPGRlZnM+CjxwYXR0ZXJuIGlkPSJkb3RzIiB3aWR0aD0iNyIgaGVpZ2h0PSI3IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48Y2lyY2xlIGN4PSIyIiBjeT0iMiIgcj0iMS4zIiBmaWxsPSIjMjAyMjFlIi8+PC9wYXR0ZXJuPgo8cGF0aCBpZD0iZmxhc2giIGQ9Ik0wIC0xOVExIC0xIDE0IDBRMSAxIDAgMTlRLTEgMSAtMTQgMFEtMSAtMSAwIC0xOSIgZmlsbD0iIzIwMjIxZSIvPgo8L2RlZnM+CjxnIHN0cm9rZT0iIzFiMjAxZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9IiNmZmZjZjAiPgo8ZWxsaXBzZSBjeD0iMjk5IiBjeT0iNDE4IiByeD0iMjY3IiByeT0iMzAiIGZpbGw9InVybCgjZG90cykiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJtNTAgMzg2IDEzNy0zMCAxMTYgNjAtMTU2IDMxek05NSA0MjBsNjIgNiA4MS0xN00zNCA0MDRsNDggOW0zOTMtMTggODYtMTctNTMgNTAtNzUgOSIgLz4KPHBhdGggZD0iTTczIDM3MFE1OCAyNDQgMTIzIDE3OVExNzAgMTI4IDI1NCAxNjJMMzMyIDM1NCAxODAgNDAyeiIgZmlsbD0iIzIzMjUxZiIvPgo8cGF0aCBkPSJNODMgMjk3cTEyLTkyIDc5LTExMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KPCEtLSBmbHV0dGVyaW5nIGRlYWRsaW5lIHJpYmJvbiAtLT4KPHBhdGggZD0iTTE3MCAxNjJRMTA0IDczIDUwIDEyNmwyMSA3LTE4IDIzcTU1LTM3IDExNyAyNk0xNTkgMTcwUTEwMCAxNDEgMzkgMjA4bDMyLTUgMiAyM3EzMi01MSA5Ny00MSIgZmlsbD0iI2ZmNWEzMCIvPgo8IS0tIHN1YmplY3QgLS0+CjxwYXRoIGQ9Ik0xMTcgMzI5UTE0OCAyNjIgMTU2IDIwMUMxNjAgMTEyIDIxMSA2MSAyOTYgNjdRMzg5IDY4IDQxNCAxNjNRNDY2IDIyMSA0MTYgMjgyTDM3MCAzNjIgMTQ2IDM4NloiLz4KPHBhdGggZD0iTTIyMCA4OVEyMTAgNTMgMTc1IDU3TTIzNiA4M3EtMjktNTktNjItNDlNMjQ3IDc5cS0xMS00NCA0LTU0IiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTE0NiAxODlRMjQyIDEzNiA0MTIgMTUzbC0xMi0zNlEyNjAgOTkgMTUzIDE0OFoiIGZpbGw9IiNmZjVhMzAiLz4KPHBhdGggZD0iTTE1NiAxNzlxNTUtMjkgODgtMzEiIHN0cm9rZT0iI2E2MmMxZSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjI5MCIgeT0iMTQyIiBmb250LXNpemU9IjMwIiBzdHJva2U9Im5vbmUiIGZvbnQtd2VpZ2h0PSIxMDAwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmaWxsPSIjMWIyMDFkIj5EREw8L3RleHQ+CjwhLS0gZ2xhc3NlcyAtLT4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTUgMzIwIDIyMCkiPgo8cGF0aCBkPSJtMTg4IDIwMCA1MSAxM205NSAycTgtOCAxOCAwIiBzdHJva2Utd2lkdGg9IjgiLz4KPGNpcmNsZSBjeD0iMjg2IiBjeT0iMjE0IiByPSI0NyIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJ3aGl0ZSIvPgo8ZWxsaXBzZSBjeD0iMzkwIiBjeT0iMjE0IiByeD0iMzkiIHJ5PSI0NiIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJ3aGl0ZSIvPgo8ZyBmaWxsPSIjMWIyMDFkIj48ZWxsaXBzZSBjeD0iMzA1IiBjeT0iMjIyIiByeD0iOCIgcnk9IjE2Ii8+PGVsbGlwc2UgY3g9IjQwNSIgY3k9IjIyNCIgcng9IjciIHJ5PSIxNiIvPjwvZz4KPHBhdGggZD0iTTI2MyAxNzZsNDMgMTFtNjUgMSAzMC0xMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Im0yNDkgMjI1cTkgMjggMzUgMjdtNzktMjNxMTAgMjEgMjUgMjAiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+CjxwYXRoIGQ9Ik0zMDEgMjc3cTE3LTIwIDMzLTdxMTIgMTUgMTktMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CjxwYXRoIGQ9Ik0yMTIgMjIwcS0zNSA0Mi0xMCA0NiAyMSAwIDEwLTQ2bS0zMSA4cS0xOSAxOC04IDIxdDgtMjEiIGZpbGw9IiM5YWRjY2MiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJtMjI5IDI2NS04IDEzbTE5LTEwLTYgMTJtMTctOS02IDExIiBzdHJva2U9IiNmZjVhMzAiIHN0cm9rZS13aWR0aD0iNSIvPgo8IS0tIHN3ZWF0c2hpcnQgLS0+CjxwYXRoIGQ9Ik04NyAzNzVxLTYtOTcgNzctMTEyIDI4IDMwIDg2IDQ0bDc1IDE0IDEyIDczLTIwOSAxOFoiIGZpbGw9IiM5NWQ0YmIiLz4KPHBhdGggZD0iTTE3MyAyNzNxLTQwLTMxLTc2IDR0LTQgNjlsNzQtMzggNzggNnEtMzMtMTQtNzItNDFaIiBmaWxsPSIjOTVkNGJiIi8+CjxwYXRoIGQ9Ik05OCAzMzJxMzgtMzQgMTAwLTFsNDMgMTkgNSA1NHEtMTYyIDQwLTE2OC0xNi00LTMwIDIwLTU2IiBmaWxsPSIjOTVkNGJiIi8+CjxwYXRoIGQ9Ik04NyAzODBxMjEgMjggMTIwIDEwbDIgMTdxLTEyMyAyMS0xMjItMjciIGZpbGw9InVybCgjZG90cykiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTk5IDMzNGwyOCA2LTEyIDY5LTI2LTF6IiBmaWxsPSIjOTVkNGJiIi8+CjxwYXRoIGQ9Ik0yMjcgMzQ2cTQzLTI1IDc2IDJsMjkgMzEtMTAzIDEyLTEwLTdaIi8+CjxwYXRoIGQ9Im0yNjMgMzUyIDEyIDE2bTYtMjAgMTIgMTYiLz4KPCEtLSBsYXB0b3AgLS0+CjxwYXRoIGQ9Ik0yMTggMzgybDE5Mi0yNCA5NiAzNS0xMzAgMjctMTQ5LTEycS0xMi01LTktMjZaIiBmaWxsPSIjMjQyOTIyIi8+CjxwYXRoIGQ9Im0yMTYgMzgyIDE2MCAxMSAxMyAyOC0xNTktMTJxLTE3LTMtMTQtMjciIGZpbGw9IiNmY2ZhZWYiLz4KPHBhdGggZD0iTTMxNiAzOTRsNDktMTUxcTItMTAgMTgtMTBsMTgyLTEzcTE0LTEgMTAgMTZsLTUzIDE2MXEtMyAxNS0xOSAxNWwtMTM1IDgtNTYtMTJaIiBmaWxsPSIjMWIyMDFkIi8+CjxwYXRoIGQ9Ik0zMjQgNDA5bDU0LTE2MXEzLTggMTQtOGwxNzctMTRxMTAtMSA2IDEybC01NCAxNjRxLTIgOS0xMyAxMGwtMTg0IDEwcS0xMiAwLTEzLTEzWiIgZmlsbD0iI2YyZjBkZiIvPgo8cGF0aCBkPSJtMzQwIDQwNCAxNjAtOCA0Ni0xMzQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDYgMzIxKSBza2V3WCgtMTcpIj48Y2lyY2xlIHI9IjI4IiBmaWxsPSIjZmY1YTMwIi8+PHBhdGggZD0ibS0xMC03IDcgNm0wLTYtNyA2bTE1LTYgNyA2bTAtNi03IDZtLTE0IDE0cTEwLTkgMTgtMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPgo8IS0tIGNvZmZlZSAtLT4KPHBhdGggZD0iTTY3IDM3M3EtNDctMTItNDQgMTR0NDggMjQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTciLz4KPHBhdGggZD0iTTY3IDM3M3EtNDctMTItNDQgMTR0NDggMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmJlZSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CjxwYXRoIGQ9Ik00OCAzNTdsOSA2OXEzMyAxNiA2OC0ybDQtNjlaIiBmaWxsPSIjZmY1YTMwIi8+CjxlbGxpcHNlIGN4PSI4OCIgY3k9IjM1NiIgcng9IjQxIiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iODgiIGN5PSIzNjAiIHJ4PSIzMiIgcnk9IjUiIGZpbGw9IiMyNDI0MjEiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNjggMzg5aDExbDgtMTItMiAyOCAxMi0xOWgxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmOWU4Ii8+CjxwYXRoIGQ9Ik01NSAzMzFxLTE5LTEzLTktMjl0LTMtMjVtMzAgNTVxLTEyLTExLTQtMjIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMyIvPgo8IS0tIGZsb2F0aW5nIGFsYXJtIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OTIgMTAyKSByb3RhdGUoMTgpIj4KPHBhdGggZD0iTS0zMiAzNGwtOSAxOU0zMiAzNGw5IDE5TTAtNDZ2LTE1bS05IDBIOSIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Ik0tNjItMjhxLTMtMzkgMzgtMzRsOCA4LTM4IDM2ek02Mi0yOHEzLTM5LTM4LTM0bC04IDggMzggMzZ6IiBmaWxsPSIjZmY1YTMwIi8+CjxjaXJjbGUgcj0iNTAiIGZpbGw9IiMxYjIwMWQiLz48Y2lyY2xlIGN4PSIzIiByPSI0MyIvPgo8cGF0aCBkPSJNMy0zM3Y2bTAgNTR2Nk0zNiAwaC02bS01NCAwaC02TTMtMTlWMGwxOCA4IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTS03MC0yMVEtODAtNTQtNDktNjdNNzItMjdxNC0yMS0xMi0zMSIgZmlsbD0ibm9uZSIvPgo8L2c+CjxwYXRoIGQ9Im05NCA4MS0zMi0zMiAyMyAxLTgtMzAgNDYgNDctMjctNnpNNDY1IDIxMmwyNS00MyA0IDE5IDM4LTE2LTQwIDM2IDEtMTN6IiBmaWxsPSIjZmY1YTMwIiBzdHJva2Utd2lkdGg9IjMiLz4KPHVzZSBocmVmPSIjZmxhc2giIHg9IjEzOSIgeT0iOTciLz48dXNlIGhyZWY9IiNmbGFzaCIgeD0iMzQ4IiB5PSIzNSIvPjx1c2UgaHJlZj0iI2ZsYXNoIiB4PSI1NjYiIHk9IjE1OSIvPjx1c2UgaHJlZj0iI2ZsYXNoIiB4PSI1NTEiIHk9IjQzMCIvPgo8cGF0aCBkPSJNMjY2IDMyMGwtOS0xOW0yMyAxNyA0LTE3bS0zNiAyMi0xNC0xIiBzdHJva2Utd2lkdGg9IjQiLz4KPC9nPjwvc3ZnPgo=" style="filter:hue-rotate(${i*23}deg)" alt=""></div><canvas id="radar" width="640" height="640" aria-label="行为雷达图"></canvas></div>
+ <p>本次模型设定下，保持专注的概率为 ${Math.round(p.focus*100)}%，返工概率为 ${Math.round(p.rework*100)}%，最后两天效率${p.pressure>=0?'上升':'下降'} ${Math.round(Math.abs(p.pressure)*100)}%。</p>
+ <small>问卷只为游戏设定参数，结果不代表心理测评。</small>
+ <div class="actions"><button class="btn primary" onclick="setup()">创建实验 ${arrow}</button><button class="btn" onclick="card()">保存人格卡</button><button onclick="quiz(0,true)">重新测试</button></div></section>`)
+ let c=$('#radar').getContext('2d')
+ c.translate(320,320);c.textAlign='center';c.font='bold 25px sans-serif'
+ const pos=(j,r)=>[Math.sin(j*Math.PI/4)*r,-Math.cos(j*Math.PI/4)*r]
+ for(let k=1;k<=6;k++){
+  c.beginPath()
+  task.scores.forEach((v,j)=>c.lineTo(...pos(j,k===6?2*v:k*40)))
+  c.closePath();c.strokeStyle=k===6?'#20221d':'#adada2';c.lineWidth=k===6?4:2
+  if(k===6){c.fillStyle='#ff683577';c.fill()}c.stroke()
+ }
+ c.fillStyle='#1b201d'
+ Lab.axes.forEach((x,j)=>{let [a,b]=pos(j,252);c.fillText(x,a,b,116);c.fillText(task.scores[j],a,b+32)})
+}
+function card(){
+ let el=document.createElement('canvas');el.width=800;el.height=1050
+ let c=el.getContext('2d'),t=Lab.profile(task.scores).type
+ c.fillStyle='#fffdf6';c.fillRect(0,0,800,1050);c.textAlign='center'
+ c.fillStyle='#b63a13';c.font='bold 30px sans-serif';c.fillText('DDL 人类行为研究所   /   '+(task.sample?'示例':'个人')+'档案',400,80)
+ c.fillStyle='#20221d';c.font='bold 72px sans-serif';c.fillText(t,400,201)
+ c.font='30px sans-serif';c.fillText(descriptions[Lab.types.indexOf(t)],400,272,730)
+ c.drawImage($('#radar'),80,290);c.fillText('趣味模拟   ·   DDL LAB',400,992)
+ let a=document.createElement('a');a.href=el.toDataURL();a.download=t+'.png';a.click()
+}
+function setup(){
+ show(`<form class="panel"><span class="mark">设置实验条件</span><h2>这次要赶什么？</h2>
+ <div class="row comp"><button type="button" onclick="profileView()">${task.sample?'示例':'我的'}人格 · ${Lab.profile(task.scores).type} ↗</button><button type="button" onclick="quiz(0,true)">${task.sample?'自己测':'重测'}</button></div>
+ <label>任务名称<input name="title" required maxlength="40" pattern=".*[^ ].*" value="${safe(task.name)}"></label>
+ <div class="fields">${[['剩余天数','days',30],['每天可用小时','hours',24],['总工作量（小时）','work',9999]].map(([l,k,m])=>`<label>${l}<input name="${k}" required type="number" min="${k==='days'?1:0.5}" max="${m}" step="${k==='days'?1:0.5}" value="${task[k]}"></label>`).join('')}</div>
+ <p class="note">剩余 1–30 天。总工作量按全程专注、不返工时所需的小时数估算。比如用 4 小时查资料、12 小时写报告，填 16。</p>
+ <div class="actions"><button class="btn primary">启动 10,000 次模拟 ${arrow}</button><button type="button" onclick="home()">返回大厅</button></div></form>`)
+ $('form').onsubmit=e=>{
+  e.preventDefault()
+  const f=new FormData(e.target),name=f.get('title').trim()
+  if(!name)return pop('<h3>请输入有效任务名称</h3>')
+  task={...task,name,days:+f.get('days'),work:+f.get('work'),hours:+f.get('hours')}
+  report(true)
+ }
+}
+let trials,selected,day,playing
+function report(log=false){
+ const r=Lab.run(task)
+ if(log){
+ records.unshift({...task,rate:r.success,date:new Date().toLocaleString('zh-CN')});records=records.slice(0,20);save()
+ }
+ trials=[['原计划',r],['再摆烂一天',Lab.run(task,1)],['每天多做 1 小时',Lab.run({...task,hours:Math.min(task.hours+1,24)})],['精简 20% 工作量',Lab.run({...task,work:task.work*.8})]]
+ if(task.hours===24)trials.splice(2,1)
+ show(`<section class="section"><div class="row"><span class="mark">平行宇宙 / ${Lab.profile(task.scores).type}</span><button onclick="setup()">修改任务 ↗</button></div>
+ <h2 id="reportTitle">${safe(task.name)}</h2>
+ <p style="margin-bottom:18px">${task.days} 天 · 每天 ${task.hours} 小时 · 共需 ${task.work} 小时 ${saved?'':'（未能保存到本机）'}</p>
+ <div class="lab"><div class="dark"><div class="row"><strong id="scenario"></strong><span id="day"></span></div>
+ <canvas id="map" width="1000" height="500" aria-label="一万个平行宇宙，点击任意点查看经历"></canvas>
+ <div class="row"><button id="play" onclick="toggle()"></button><button onclick="pause();frame(task.days)">跳到结局 →</button></div>
+ <input type="range" aria-label="观察天数" min="1" max="${task.days}" oninput="pause();frame(+this.value)">
+ <div class="stats" id="stats"></div>
+ <p class="note" id="legend"></p>
+ <div class="row" style="margin-top:20px"><small>点选方块查看经历</small><button onclick="inspect(Math.floor(Math.random()*10000))">随机抽一个我 ↗</button></div></div>
+ <div class="panel"><span class="mark">对照实验 / 终局</span><h3>换个决定，结局会怎样？</h3>
+ <p class="note">点击方案回放。右侧为按时完成率及相对原计划的百分点变化。</p>
+ ${trials.map(([t,x],i)=>`<button class="row comp" style="width:100%" onclick="choose(${i})"><span>${t}</span><b>${pct(x.success)} ${i?'('+ (x.success>=r.success?'+':'')+((x.success-r.success)/100).toFixed(2)+')':''}</b></button>`).join('')}
+ <p id="line"></p>
+ <h3>科学摆烂计算器</h3><label>目标完成率<select onchange="rest(+this.value)">${[95,90,80,70,60,50].map(n=>`<option value="${n}">${n}%</option>`).join('')}</select></label><p id="rest"></p></div></div>
+ <details><summary>查看模拟假设及局限</summary>每个工作日效率在 65% 到 100% 之间随机波动，分心和返工分别乘以 0.55 和 0.7。前期开工延迟概率逐日下降，最后两天加入压力修正。各方案共享随机种子 ${task.seed}。所有系数为教学假设，模拟频率不代表现实保证。</details>
+ <div class="actions"><button class="btn primary" onclick="task={...task,seed:Math.floor(Math.random()*4294967296)};report(true)">换一批平行宇宙</button><button class="btn" onclick="profileView()">查看人格</button><button onclick="historyView()">实验档案 →</button></div></section>`)
+ $('#map').onclick=e=>{
+ const box=e.target.getBoundingClientRect()
+ inspect(Math.min(99,Math.floor((e.clientY-box.top)*100/box.height))*100+Math.min(99,Math.floor((e.clientX-box.left)*100/box.width)))}
+ choose(0);rest(95)
+}
+function rest(goal){
+ let lo=0,hi=task.days
+ if(trials[0][1].success<goal*100){$('#rest').textContent='原计划未达标。先试试减少工作量或增加可用时间。';return}
+ while(hi-lo>1){let mid=(hi+lo)>>1;if(Lab.run(task,mid).success>=goal*100)lo=mid;else hi=mid}
+ $('#rest').textContent='按原计划，开工前最多休息 '+lo+' 个整天。'+(lo?'第 '+(lo+1)+' 天记得开工。':'今天就动手吧。')
+}
+function choose(i){
+ selected=i
+ $('.dark #scenario').textContent=trials[i][0]
+ const n=trials[i][1].success
+ $('#line').textContent=trials[i][0]+'：'+n+' 个你按时交了。'+(n===10000?'全员幸存！':'剩下 '+(10000-n)+' 个正在组织语言。')
+ document.querySelectorAll('button.comp').forEach((el,j)=>el.style.color=i===j?'#b33813':'')
+ pause();frame(1)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&task.days>1)toggle()
+}
+function pause(){clearInterval(timer);playing=false;$('#play').textContent='▶ 播放'}
+function toggle(){
+ if(playing)return pause()
+ if(day===task.days)frame(1)
+ playing=true;$('#play').textContent='Ⅱ 暂停'
+ timer=setInterval(()=>frame(Math.min(day+1,task.days)),Math.min(650,7500/task.days))
+}
+function frame(d){
+ day=d
+ const r=trials[selected][1],last=d===task.days
+ $('#day').textContent='第 '+d+' / '+task.days+' 天'
+ $('input[type=range]').value=d
+ const ctx=$('#map').getContext('2d')
+ ctx.clearRect(0,0,1000,500)
+ let count=0
+ for(let i=0;i<10000;i++){
+ const done=r.end[i]&&r.end[i]<=d,e=r.events[i*task.days+d-1]
+ if(done)count++
+ ctx.fillStyle=done?'#9ceac5':last?'#ff7044':['#95a2b8','#95a2b8','#73bbe6','#ffdb75','#f294e3','#f294e3'][e]
+ ctx.fillRect(i%100*10,Math.floor(i/100)*5,8,4)
+ }
+ $('#stats').innerHTML=['已完成','完成率',last?'已延期':'未完成'].map((x,i)=>`<div><small>${x}</small><b>${[count,pct(count),10000-count][i]}</b></div>`).join('')
+ $('#legend').textContent=last?'绿色已完成 · 橙色已延期':'绿 已完成 · 蓝 专注 · 黄 分心 · 粉 返工 · 灰 未开工'
+ if(last){pause();$('#play').textContent='↻ 重播'}
+}
+function inspect(i){
+ pause()
+ const [title,r]=trials[selected],finish=r.end[i],log=[]
+ for(let j=0;j<(finish||task.days);j++){
+ let k=i*task.days+j
+ log.push(`<div class="row comp"><small>第 ${j+1} 天</small>${['主动休息','迟迟没开工','专注推进','被消息打断','返工修复','分心又返工'][r.events[k]]}<b>${finish===j+1?100:Math.min(99,Math.floor(r.progress[k]))}%</b></div>`)
+ }
+ pop(`<span class="mark">宇宙 #${String(i+1).padStart(5,'0')}</span><h2>${finish?(finish===task.days?'压哨提交':'提前交卷'):'明日复明日'}</h2><p>${title} · 完整时间线</p>${log.join('')}<button onclick="modal.close();inspect((${i}+1)%10000)">下一个我 →</button>`)
+}
+function historyView(){
+ show(`<section class="panel"><span class="mark">本机记录 / 最近 20 次</span><h2>实验档案</h2>${records.length?records.map((t,i)=>`<button class="record" onclick="task={...records[${i}]};report()"><span>${safe(t.name)}<br><small>${safe(t.date)} · ${Lab.profile(t.scores).type}</small></span><b>${pct(t.rate)} ↗</b></button>`).join(''):'<p>还没有实验记录，先让一万个你试一次。</p>'}<div class="actions"><button class="btn primary" onclick="quick()">新建实验</button>${records.length?'<button onclick="erase()">清空记录</button>':''}</div></section>`,2)
+}
+function erase(){pop(`<h3>清空本机实验记录？</h3><p>清空后无法恢复。</p><button class="btn" onclick="records=[];save();historyView()">确认清空</button>`)}
+
+
+</script></body></html>
